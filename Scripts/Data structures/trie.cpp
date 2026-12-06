@@ -1,44 +1,42 @@
-// Алфавит: 'a'..'z'.
-const int N = 2'300'000, A = 26;
+// 'a'..'z'. Поиск O(|s|), вставка амортизированно O(|s|).
+struct Trie {
+    struct Node {
+        unsigned to[26]{}; // 0 означает отсутствие перехода
+        int cnt = 0, cntEnd = 0;
+    };
+    vector<Node> nodes{1}; // корень имеет индекс 0
 
-struct node {
-    node* to[A];
-    int cntEnd, cnt;
-} nodes[N];
-
-typedef node* trie;
-
-int T = 0;
-
-trie new_node() {
-    memset(nodes[T].to, 0, A * (sizeof nodes[T].to[0]));
-    nodes[T].cnt = 0;
-    nodes[T].cntEnd = 0;
-    return &nodes[T++];
-}
-void add_string(trie r, const string& s, int val = 1) {
-    for (char _c : s) {
-        int c = _c - 'a';
-        r->cnt += val;
-        if (!r->to[c]) r->to[c] = new_node();
-        r = r->to[c];
+    // delta = -1 удаляет одно имеющееся вхождение.
+    void add(const string& word, int delta = 1) {
+        int v = 0;
+        nodes[v].cnt += delta;
+        for (char ch : word) {
+            int c = ch - 'a';
+            if (!nodes[v].to[c]) {
+                nodes.emplace_back();
+                nodes[v].to[c] = unsigned(nodes.size() - 1);
+            }
+            v = nodes[v].to[c];
+            nodes[v].cnt += delta;
+        }
+        nodes[v].cntEnd += delta;
     }
-    r->cntEnd += val;
-    r->cnt += val;
-}
-trie find(trie r, const string& s) {
-    for (char _c : s) {
-        int c = _c - 'a';
-        if (!r->to[c]) return nullptr;
-        r = r->to[c];
+
+    // Возвращает -1, если такого пути нет.
+    int find_node(const string& prefix) const {
+        int v = 0;
+        for (char ch : prefix) {
+            v = nodes[v].to[ch - 'a'];
+            if (!v) return -1;
+        }
+        return v;
     }
-    return r;
-}
-int get_cnt(trie r, const string& s) {
-    trie result = find(r, s);
-    return (result == nullptr ? 0 : result->cnt);
-}
-int get_cntEnd(trie r, const string& s) {
-    trie result = find(r, s);
-    return (result == nullptr ? 0 : result->cntEnd);
-}
+    int count_with_prefix(const string& prefix) const {
+        int v = find_node(prefix);
+        return v == -1 ? 0 : nodes[v].cnt;
+    }
+    int count_exact(const string& word) const {
+        int v = find_node(word);
+        return v == -1 ? 0 : nodes[v].cntEnd;
+    }
+};
