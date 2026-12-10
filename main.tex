@@ -1,4 +1,4 @@
-\documentclass[a4paper,10pt,twocolumn,oneside]{article}
+\documentclass[a4paper,10pt,oneside]{article}
 \usepackage{preamble}
 
 \begin{document}
@@ -6,6 +6,13 @@
 \fancyfoot{}
 \fancyhead[L]{Saratov State University: Afanasyev, Balandin, Mironov}
 \fancyhead[R]{\thepage}
+
+\begingroup
+\setlength{\columnsep}{6mm}
+\tableofcontents
+\endgroup
+\twocolumn
+\sloppy
 
 \section{Шаблон}
 \cppfile{Scripts/min_template.cpp}
@@ -63,11 +70,11 @@
 \cppfile{Scripts/Graph theory/cutpoints_search.cpp}
 \subsection{Подсчёт циклов длины 3}
 \cppfile{Scripts/Graph theory/triangles.cpp}
-\subsection{Алгоритм Дейкстры за $O(m\log{n})$}
+\subsection{Алгоритм Дейкстры за \texorpdfstring{$O(m\log{n})$}{O(m log n)}}
 \cppfile{Scripts/Graph theory/dijkstra.cpp}
-\subsection{Алгоритм Дейкстры за $O(n^2 + m)$ (плотные графы)}
+\subsection{Алгоритм Дейкстры за \texorpdfstring{$O(n^2 + m)$}{O(n² + m)} (плотные графы)}
 \cppfile{Scripts/Graph theory/dijkstra2.cpp}
-\subsection{Алгоритм Беллмана--Форда $O(n \cdot m)$}
+\subsection{Алгоритм Беллмана--Форда \texorpdfstring{$O(n \cdot m)$}{O(n · m)}}
 \cppfile{Scripts/Graph theory/bellman_ford.cpp}
 \subsection{Алгоритм Флойда--Уоршелла}
 \cppfile{Scripts/Graph theory/floyd_warshall.cpp}
@@ -79,7 +86,7 @@
 \cppfile{Scripts/Graph theory/hungarian.cpp}
 
 \section{Динамика}
-\subsection{Поиск НВП за $O(n\log{n})$ и сертификат}
+\subsection{Поиск НВП за \texorpdfstring{$O(n\log{n})$}{O(n log n)} и сертификат}
 \cppfile{Scripts/Dynamics/nvp_main.cpp}
 \subsection{Рюкзак (достижимость и сертификат)}
 \cppfile{Scripts/Dynamics/knapsack.cpp}
@@ -133,20 +140,20 @@
 \cppfile{Scripts/Data structures/min_max_segment_tree.cpp}
 \subsubsection{Итеративное дерево отрезков}
 \cppfile{Scripts/Data structures/bottom-up_segment_tree.cpp}
-\subsubsection{Спуск по ДО (поиск $k$-й единицы)}
+\subsubsection{Спуск по ДО (поиск \texorpdfstring{$k$}{k}-й единицы)}
 \cppfile{Scripts/Data structures/kth_one_segment_tree.cpp}
 \subsubsection{MergeSortTree для выдачи отсортированного подотрезка}
 \cppfile{Scripts/Data structures/merge_sort_tree.cpp}
 \subsection{Персистентные структуры данных}
 \subsubsection{Персистентный стек}
 \cppfile{Scripts/Data structures/persistent_stack.cpp}
-\subsubsection{Персистентное дерево отрезков для $k$-й статистики и подсчёта $a_i \le x$}
+\subsubsection{Персистентное дерево отрезков для \texorpdfstring{$k$}{k}-й статистики и подсчёта \texorpdfstring{$a_i \le x$}{a[i] ≤ x}}
 \cppfile{Scripts/Data structures/persistent_segment_tree.cpp}
 \subsection{Дерево ЛиХао на минимум}
 \cppfile{Scripts/Data structures/lichao_tree_min.cpp}
 \subsection{LineContainer}
 \cppfile{Scripts/Data structures/line_container.cpp}
-\subsection{Массив с вставкой в позицию за $O(\sqrt{n})$}
+\subsection{Массив с вставкой в позицию за \texorpdfstring{$O(\sqrt{n})$}{O(√n)}}
 \cppfile{Scripts/Data structures/sqrt_insert.cpp}
 \subsection{Декартово дерево по неявному ключу}
 \cppfile{Scripts/Data structures/implicit_treap.cpp}

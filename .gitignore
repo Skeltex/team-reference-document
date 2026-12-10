@@ -1,6 +1,7 @@
 *.o
 *.h
 *.aux
+*.toc
 *.fls
 *.log
 *.out

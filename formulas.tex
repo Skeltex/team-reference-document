@@ -1,4 +1,5 @@
 \begingroup
+\value{secnumdepth}=2\relax % List theory topics in the contents without numbering them.
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
@@ -107,7 +108,7 @@
   \end{aligned}
 \]
 
-\subsubsection*{Stars and bars}
+\subsubsection{Stars and bars}
 При $n \ge 0$, $k \ge 1$ число представлений $n$ в виде суммы $k$ неотрицательных слагаемых:
 \[
   C_{n + k - 1}^{k - 1}.
@@ -119,7 +120,7 @@
 
 % Reference checks: cp-algorithms.com/combinatorics/binomial-coefficients.html,
 % cp-algorithms.com/combinatorics/burnside.html, dlmf.nist.gov/26.8.
-\subsubsection*{Биномиальные тождества}
+\subsubsection{Биномиальные тождества}
 При $n \ge 0$ считаем $C_n^k=0$ для $k<0$ и $k>n$.
 Для неотрицательных целых параметров:
 \[
@@ -162,7 +163,7 @@
 \]
 Все $c(n,0),\dots,c(n,n)$ --- коэффициенты $\prod_{i=0}^{n-1}(x+i)$: находятся через «разделяй и властвуй» + FFT/NTT за $O(n\log^2 n)$.
 
-\subsubsection*{Включения-исключения, Мёбиус и симметрии}
+\subsubsection{Включения-исключения, Мёбиус и симметрии}
 Для $m$ множеств, где $[m]=\{1,\dots,m\}$:
 \[
   \left|\bigcup_{i=1}^{m} A_i\right|
@@ -187,7 +188,7 @@ $\operatorname{Fix}(g)$ --- объекты, не меняющиеся при $g$
 \]
 Деление в целочисленной формуле нельзя автоматически заменять умножением на обратное по модулю: обратное должно существовать.
 
-\subsubsection*{Коды Грея и битовые трюки}
+\subsubsection{Коды Грея и битовые трюки}
 $n$-битный \textbf{код Грея} --- циклическая перестановка всех $2^n$ масок, где любые соседние числа (включая $2^n-1$ и $0$) различаются ровно в $1$ бите:
 \[
   G(k)=k\oplus\lfloor k/2\rfloor,\qquad
