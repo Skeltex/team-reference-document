@@ -11,8 +11,7 @@ void fft(vector<cd>& a, bool inv = false) {
         ld ang = acosl(-1.0L) / len;
         cd step(cosl(ang), sinl(ang));
         for (int i = len; i < (len << 1); ++i)
-            w[i] = (i & 1) ? w[i >> 1] * step
-                           : w[i >> 1];
+            w[i] = (i & 1) ? w[i >> 1] * step : w[i >> 1];
     }
     for (int i = 1, j = 0; i < n; ++i) {
         int bit = n >> 1;
@@ -35,8 +34,7 @@ void fft(vector<cd>& a, bool inv = false) {
     }
     if (inv) {
         reverse(a.begin() + 1, a.end());
-        for (auto& x : a)
-            x /= n;
+        for (auto& x : a) x /= n;
     }
 }
 // a[i], b[i]: коэффициенты при x^i.
@@ -47,20 +45,15 @@ vli mul(const vi& a, const vi& b) {
     if (a.empty() || b.empty()) return {};
     int N = sz(a) + sz(b) - 1;
     int n = 1;
-    while (n < N)
-        n <<= 1;
+    while (n < N) n <<= 1;
     vector<cd> aa(n), bb(n);
-    for (int i = 0; i < sz(a); ++i)
-        aa[i] = (ld)a[i];
-    for (int i = 0; i < sz(b); ++i)
-        bb[i] = (ld)b[i];
+    for (int i = 0; i < sz(a); ++i) aa[i] = ld(a[i]);
+    for (int i = 0; i < sz(b); ++i) bb[i] = ld(b[i]);
     fft(aa);
     fft(bb);
-    for (int i = 0; i < n; ++i)
-        aa[i] *= bb[i];
+    for (int i = 0; i < n; ++i) aa[i] *= bb[i];
     fft(aa, true);
     vli res(N);
-    for (int i = 0; i < N; ++i)
-        res[i] = llroundl(aa[i].real());
+    for (int i = 0; i < N; ++i) res[i] = llroundl(aa[i].real());
     return res;
 }

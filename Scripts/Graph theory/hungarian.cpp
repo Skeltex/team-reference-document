@@ -20,8 +20,7 @@ pair<li, vi> hungarian(const vvi& a) {
             li delta = 0;
             for (int j = 1; j <= m; ++j) {
                 if (used[j]) continue;
-                li cur = a[i0 - 1][j - 1]
-                         - u[i0] - v[j];
+                li cur = a[i0 - 1][j - 1] - u[i0] - v[j];
                 // Первый шаг инициализирует minv.
                 if (!j0 || cur < minv[j]) {
                     minv[j] = cur;

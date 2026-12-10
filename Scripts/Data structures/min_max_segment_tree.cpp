@@ -14,11 +14,9 @@ struct MinMaxSegmentTree {
         if (left.mn == -1) return right;
         if (right.mn == -1) return left;
         return {a[left.mn] <= a[right.mn] ? left.mn : right.mn,
-                a[left.mx] >= a[right.mx] ? left.mx : right.mx};
+            a[left.mx] >= a[right.mx] ? left.mx : right.mx};
     }
-    void pull(int v) {
-        t[v] = merge(t[2 * v], t[2 * v + 1]);
-    }
+    void pull(int v) { t[v] = merge(t[2 * v], t[2 * v + 1]); }
     void build(const vi& values) {
         int n = sz(values);
         base = 1;
@@ -37,12 +35,9 @@ struct MinMaxSegmentTree {
     }
     void set(int pos, int x) {
         a[pos] = x;
-        for (int v = (base + pos) / 2; v > 0; v /= 2)
-            pull(v);
+        for (int v = (base + pos) / 2; v > 0; v /= 2) pull(v);
     }
-    void add(int pos, int x) {
-        set(pos, a[pos] + x);
-    }
+    void add(int pos, int x) { set(pos, a[pos] + x); }
 
     Node query(int l, int r) const {
         Node left, right;
@@ -52,24 +47,20 @@ struct MinMaxSegmentTree {
         }
         return merge(left, right);
     }
-    int argmin(int l, int r) const {
-        return query(l, r).mn;
-    }
-    int argmax(int l, int r) const {
-        return query(l, r).mx;
-    }
+    int argmin(int l, int r) const { return query(l, r).mn; }
+    int argmax(int l, int r) const { return query(l, r).mx; }
 
-    int find(int v, int lo, int hi, int l, int r,
-             int x, bool ge, bool last) const {
+    int find(int v, int lo, int hi, int l, int r, int x,
+        bool ge, bool last) const {
         if (hi < l || r < lo) return -1;
         auto [mn, mx] = t[v];
-        if (mn == -1 || (ge ? a[mx] < x : a[mn] > x))
-            return -1;
+        if (mn == -1 || (ge ? a[mx] < x : a[mn] > x)) return -1;
         if (lo == hi) return lo;
         int mid = (lo + hi) / 2;
         auto visit = [&](bool right) {
             if (right)
-                return find(2 * v + 1, mid + 1, hi, l, r, x, ge, last);
+                return find(
+                    2 * v + 1, mid + 1, hi, l, r, x, ge, last);
             return find(2 * v, lo, mid, l, r, x, ge, last);
         };
         int pos = visit(last);

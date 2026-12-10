@@ -15,8 +15,7 @@ void solve() {
     reverse(all(ord));
 
     vi pos(n);
-    for (int i = 0; i < n; ++i)
-        pos[ord[i]] = i;
+    for (int i = 0; i < n; ++i) pos[ord[i]] = i;
 
     bool is_valid = true;
     for (int v = 0; v < n; ++v) {

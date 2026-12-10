@@ -21,10 +21,11 @@
 #include <complex>
 
 using namespace std;
-mt19937_64 rnd(chrono::steady_clock::now().time_since_epoch().count());
+mt19937_64 rnd(
+    chrono::steady_clock::now().time_since_epoch().count());
 
 #ifdef LOCAL
-#define see(x) cerr << (#x) << " = " << (x) << '\n'
+#define see(x) cerr << (#x) << " = " << (x) << nl
 #else
 #define see(x) 42
 #endif
@@ -55,21 +56,17 @@ const char nl = '\n';
 
 template <typename T>
 istream& operator>>(istream& in, vector<T>& v) {
-    for (auto& x : v)
-        in >> x;
+    for (auto& x : v) in >> x;
     return in;
 }
 
 template <typename T>
 ostream& operator<<(ostream& out, const vector<T>& v) {
-    for (auto& x : v)
-        out << x << ' ';
+    for (auto& x : v) out << x << ' ';
     return out;
 }
 
-bool is_pow2(li x) {
-    return x && (x & -x) == x;
-}
+bool is_pow2(li x) { return x && (x & -x) == x; }
 
 string dec_to_bin(li x) {
     if (!x) return "0";
@@ -95,9 +92,7 @@ li add(li a, li b) {
     return a >= 0 ? a : a + MOD;
 }
 
-li sub(li a, li b) {
-    return add(a, -b);
-}
+li sub(li a, li b) { return add(a, -b); }
 
 li mul(li a, li b) {
     li res = a % MOD * (b % MOD) % MOD;
@@ -115,23 +110,19 @@ li binpow(li a, li b) {
     return res;
 }
 
-li inv(li x) {
-    return binpow(x, MOD - 2);
-}
+li inv(li x) { return binpow(x, MOD - 2); }
 
 template <typename T>
 li gcd(const vector<T>& a) {
     li gcd1 = 0;
-    for (auto x : a)
-        gcd1 = gcd(gcd1, x);
+    for (auto x : a) gcd1 = gcd(gcd1, x);
     return gcd1;
 }
 
 template <typename T>
 li lcm(const vector<T>& a) {
     li lcm1 = 1;
-    for (auto x : a)
-        lcm1 = lcm(lcm1, x);
+    for (auto x : a) lcm1 = lcm(lcm1, x);
     return lcm1;
 }
 
@@ -148,15 +139,13 @@ vi zip(const vector<T>& a) {
 
 string low(const string& s) {
     string s1 = s;
-    for (char& c : s1)
-        c = tolower(c);
+    for (char& c : s1) c = tolower(c);
     return s1;
 }
 
 string up(const string& s) {
     string s1 = s;
-    for (char& c : s1)
-        c = toupper(c);
+    for (char& c : s1) c = toupper(c);
     return s1;
 }
 
@@ -180,6 +169,5 @@ signed main() {
 #ifdef MULTITEST
     cin >> tc;
 #endif
-    while (tc--)
-        solve();
+    while (tc--) solve();
 }

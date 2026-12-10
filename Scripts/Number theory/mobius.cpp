@@ -12,7 +12,7 @@ void sieve_mobius(int n) {
             mu[i] = -1;
         }
         for (int p : primes) {
-            if (p > lp[i] || (li)i * p > n) break;
+            if (p > lp[i] || li(i) * p > n) break;
             lp[i * p] = p;
             mu[i * p] = (p == lp[i]) ? 0 : -mu[i];
         }

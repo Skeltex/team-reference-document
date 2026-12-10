@@ -33,7 +33,8 @@ struct MCMF {
             inq[u] = false;
             for (int e : g[u]) {
                 int v = ed[e].to;
-                if (ed[e].cap > 0 && pot[u] + ed[e].cost < pot[v]) {
+                if (ed[e].cap > 0
+                    && pot[u] + ed[e].cost < pot[v]) {
                     pot[v] = pot[u] + ed[e].cost;
                     if (!inq[v]) q.push(v), inq[v] = true;
                 }

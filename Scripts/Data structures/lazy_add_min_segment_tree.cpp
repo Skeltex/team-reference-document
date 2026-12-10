@@ -1,10 +1,8 @@
 struct LazyAddMinSegmentTree {
-    vector<li> T, lazy;
+    vli T, lazy;
     int n;
 
-    li get_val(int v) {
-        return T[v] + lazy[v];
-    }
+    li get_val(int v) { return T[v] + lazy[v]; }
     void push(int v) {
         if (lazy[v]) {
             T[v] += lazy[v];
@@ -16,7 +14,7 @@ struct LazyAddMinSegmentTree {
     void recalc(int v) {
         T[v] = min(get_val(2 * v + 1), get_val(2 * v + 2));
     }
-    void build(int v, int l, int r, const vector<int>& a) {
+    void build(int v, int l, int r, const vi& a) {
         if (r - l == 1) {
             T[v] = a[l];
             return;
@@ -26,7 +24,7 @@ struct LazyAddMinSegmentTree {
         build(2 * v + 2, m, r, a);
         recalc(v);
     }
-    void build(const vector<int>& a) {
+    void build(const vi& a) {
         n = sz(a);
         lazy.assign(4 * n, 0LL);
         T.assign(4 * n, 0LL);

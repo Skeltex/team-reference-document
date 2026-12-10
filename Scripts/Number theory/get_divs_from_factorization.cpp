@@ -1,6 +1,7 @@
-void get_divs(const vector<pair<li, li>>& f, li d = 1, int i = 0) {
+void get_divs(
+    const vector<pair<li, li>>& f, li d = 1, int i = 0) {
     if (i == sz(f)) {
-        cout << d << '\n';
+        cout << d << nl;
         return;
     }
     for (int q = 0; q <= f[i].second; ++q) {

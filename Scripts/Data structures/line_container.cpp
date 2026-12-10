@@ -1,9 +1,7 @@
 struct func {
     int k;
     int b;
-    int eval(int x) {
-        return k * x + b;
-    }
+    int eval(int x) { return k * x + b; }
     func(int k = 0, int b = 0) : k(k), b(b) {}
 };
 struct line {
@@ -66,7 +64,7 @@ struct LineContainer {
     int getMin1(int x) {
         // x подаются в порядке неубывания
         if (d.empty()) return INF;
-        while (d.size() > 1 && d[1].l <= x) {
+        while (sz(d) > 1 && d[1].l <= x) {
             d.pop_front();
             d.front().l = -INF;
         }
@@ -75,8 +73,7 @@ struct LineContainer {
     int getMin2(int x) {
         // x подаются в порядке невозрастания
         if (d.empty()) return INF;
-        while (d.size() > 1 && d.back().l > x)
-            d.pop_back();
+        while (sz(d) > 1 && d.back().l > x) d.pop_back();
         return d.back().f.eval(x);
     }
     LineContainer() {}
@@ -94,5 +91,5 @@ void solve() {
         dp[i] = cont.getMin(a[i]);
         cont.addRight(func(b[i], dp[i]));
     }
-    cout << dp[n - 1] << '\n';
+    cout << dp[n - 1] << nl;
 }

@@ -4,7 +4,7 @@
 #ifdef LOCAL
 #include <bit>
 
-template<class T>
+template <typename T>
 constexpr T local_lg(T x) {
     return T(bit_width((unsigned long long)x) - 1);
 }

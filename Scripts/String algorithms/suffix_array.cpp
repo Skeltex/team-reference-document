@@ -18,7 +18,8 @@ private:
         vc is_s(n);
         is_s.back() = 1;
         for (int i = n - 2; i >= 0; --i)
-            is_s[i] = a[i] == a[i + 1] ? is_s[i + 1] : a[i] < a[i + 1];
+            is_s[i] = a[i] == a[i + 1] ? is_s[i + 1]
+                                       : a[i] < a[i + 1];
         vi lms, id(n, -1), bucket(alphabet + 1), order(n);
         // LMS — позиция S-типа сразу после L-типа.
         for (int i = 1; i < n; ++i)
@@ -32,7 +33,8 @@ private:
         auto induce = [&](const vi& starts) {
             fill(all(order), -1);
             vi ptr = bucket;
-            for (auto it = starts.rbegin(); it != starts.rend(); ++it)
+            for (auto it = starts.rbegin(); it != starts.rend();
+                ++it)
                 order[--ptr[a[*it] + 1]] = *it;
             ptr = bucket;
             for (int i = 0; i < n; ++i) {
@@ -42,7 +44,8 @@ private:
             ptr = bucket;
             for (int i = n - 1; i >= 0; --i) {
                 int p = order[i] - 1;
-                if (p >= 0 && is_s[p]) order[--ptr[a[p] + 1]] = p;
+                if (p >= 0 && is_s[p])
+                    order[--ptr[a[p] + 1]] = p;
             }
         };
         induce(lms);
@@ -52,15 +55,17 @@ private:
         auto end = [&](int p) {
             return id[p] + 1 < m ? lms[id[p] + 1] + 1 : n;
         };
-        for (int p : order) if (id[p] >= 0) {
-            int len = end(p) - p, j = 0;
-            if (prev >= 0 && end(prev) - prev == len)
-                while (j < len && a[p + j] == a[prev + j]
-                       && is_s[p + j] == is_s[prev + j]) ++j;
-            if (j < len) ++classes;
-            names[id[p]] = classes - 1;
-            prev = p;
-        }
+        for (int p : order)
+            if (id[p] >= 0) {
+                int len = end(p) - p, j = 0;
+                if (prev >= 0 && end(prev) - prev == len)
+                    while (j < len && a[p + j] == a[prev + j]
+                        && is_s[p + j] == is_s[prev + j])
+                        ++j;
+                if (j < len) ++classes;
+                names[id[p]] = classes - 1;
+                prev = p;
+            }
         if (classes == m) {
             for (int i = 0; i < m; ++i) sorted[names[i]] = i;
         } else sorted = sais(names, classes);
@@ -74,7 +79,8 @@ private:
             blocks.build(adj);
             return;
         }
-        width = __lg(sz(adj)) + 1; // таблица по минимумам блоков занимает O(n)
+        width = __lg(sz(adj))
+            + 1; // таблица по минимумам блоков занимает O(n)
         vi minima;
         mask.resize(sz(adj));
         unsigned long long bits = 0;
@@ -86,7 +92,8 @@ private:
             minima.back() = min(minima.back(), adj[i]);
             // Бит d хранит кандидата на минимум в позиции i-d.
             bits <<= 1;
-            while (bits && adj[i - __builtin_ctzll(bits)] >= adj[i])
+            while (bits
+                && adj[i - __builtin_ctzll(bits)] >= adj[i])
                 bits &= bits - 1;
             bits |= 1;
             mask[i] = bits;
@@ -101,8 +108,10 @@ private:
         };
         int x = l / width, y = r / width;
         if (x == y) return part(l, r);
-        int ans = min(part(l, (x + 1) * width - 1), part(y * width, r));
-        if (x + 1 < y) ans = min(ans, blocks.query(x + 1, y - 1));
+        int ans = min(
+            part(l, (x + 1) * width - 1), part(y * width, r));
+        if (x + 1 < y)
+            ans = min(ans, blocks.query(x + 1, y - 1));
         return ans;
     }
     int common(int a, int b) const { // ранги суффиксов, a <= b
@@ -117,7 +126,8 @@ private:
             else lo = m + 1;
         }
         int left = lo;
-        lo = p; hi = n - 1;
+        lo = p;
+        hi = n - 1;
         while (lo < hi) {
             int m = lo + (hi - lo + 1) / 2;
             if (common(p, m) >= len) lo = m;
@@ -138,10 +148,14 @@ private:
         }
         return ans;
     }
+
 public:
-    explicit SuffixArray(const string& s, bool full_sparse = false) : n(sz(s)) {
+    explicit SuffixArray(
+        const string& s, bool full_sparse = false)
+        : n(sz(s)) {
         vi a(n + 1);
-        for (int i = 0; i < n; ++i) a[i] = (unsigned char)s[i] + 1;
+        for (int i = 0; i < n; ++i)
+            a[i] = (unsigned char)s[i] + 1;
         sa = sais(a, 257);
         sa.erase(sa.begin()); // убрать пустой суффикс
         rank.resize(n);
@@ -149,9 +163,14 @@ public:
         for (int i = 0; i < n; ++i) rank[sa[i]] = i;
         for (int i = 0, h = 0; i < n; ++i) {
             int p = rank[i];
-            if (p == n - 1) { h = 0; continue; }
+            if (p == n - 1) {
+                h = 0;
+                continue;
+            }
             int j = sa[p + 1];
-            while (i + h < n && j + h < n && s[i + h] == s[j + h]) ++h;
+            while (
+                i + h < n && j + h < n && s[i + h] == s[j + h])
+                ++h;
             adj[p] = h;
             if (h) --h;
         }
@@ -166,9 +185,14 @@ public:
         auto [a, b] = interval(l, r);
         return b - a + 1;
     }
-    int first_occurrence(int l, int r) const { return extremes(l, r).first; }
-    int last_occurrence(int l, int r) const { return extremes(l, r).second; }
-    vi occurrences(int l, int r) const { // O(log n + k), порядок SA
+    int first_occurrence(int l, int r) const {
+        return extremes(l, r).first;
+    }
+    int last_occurrence(int l, int r) const {
+        return extremes(l, r).second;
+    }
+    vi occurrences(
+        int l, int r) const { // O(log n + k), порядок SA
         if (l > r) {
             vi ans{n};
             ans.insert(ans.end(), all(sa));
@@ -180,11 +204,15 @@ public:
     int lcp(int l, int r, int p, int q) const { // O(1)
         int len = min(r - l + 1, q - p + 1);
         if (!len) return 0;
-        return min(len, common(min(rank[l], rank[p]), max(rank[l], rank[p])));
+        return min(len,
+            common(
+                min(rank[l], rank[p]), max(rank[l], rank[p])));
     }
-    int compare(int l, int r, int p, int q) const { // -1, 0, 1 за O(1)
+    int compare(
+        int l, int r, int p, int q) const { // -1, 0, 1 за O(1)
         int a = r - l + 1, b = q - p + 1;
-        if (lcp(l, r, p, q) == min(a, b)) return (a > b) - (a < b);
+        if (lcp(l, r, p, q) == min(a, b))
+            return (a > b) - (a < b);
         return rank[l] < rank[p] ? -1 : 1;
     }
     // Далее O(n). Ответ (начало, длина), при отсутствии (-1, 0).
@@ -205,12 +233,14 @@ public:
             // Для первого ранга i исключаем суффиксы i-1 и i+k.
             int h = i ? adj[i - 1] : 0;
             if (i < n - k) h = max(h, common(i, i + k));
-            if (h < n - sa[i] && (!ans.second || h + 1 < ans.second))
+            if (h < n - sa[i]
+                && (!ans.second || h + 1 < ans.second))
                 ans = {sa[i], h + 1};
         }
         return ans;
     }
     li distinct_substrings() const {
-        return (li)n * (n + 1LL) / 2 - accumulate(all(adj), 0LL);
+        return li(n) * (n + 1LL) / 2
+            - accumulate(all(adj), 0LL);
     }
 };

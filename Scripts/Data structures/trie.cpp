@@ -14,7 +14,7 @@ struct Trie {
             int c = ch - 'a';
             if (!nodes[v].to[c]) {
                 nodes.emplace_back();
-                nodes[v].to[c] = unsigned(nodes.size() - 1);
+                nodes[v].to[c] = unsigned(sz(nodes) - 1);
             }
             v = nodes[v].to[c];
             nodes[v].cnt += delta;

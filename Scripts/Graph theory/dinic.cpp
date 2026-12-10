@@ -20,9 +20,7 @@ struct network {
         g[u].push_back(sz(edges) - 2);
         g[v].push_back(sz(edges) - 1);
     }
-    int dif(int i) {
-        return edges[i].c - edges[i].f;
-    }
+    int dif(int i) { return edges[i].c - edges[i].f; }
     bool bfs(int m) {
         d = vi(n, INF);
         d[s] = 0;
@@ -44,7 +42,7 @@ struct network {
     int dfs(int x, int mx, int m) {
         if (x == t || mx == 0) return mx;
         int sm = 0;
-        for (; lx[x] < g[x].size(); ++lx[x]) {
+        for (; lx[x] < sz(g[x]); ++lx[x]) {
             int i = g[x][lx[x]];
             int v = edges[i].v;
             if (dif(i) < m || d[v] != d[x] + 1) continue;

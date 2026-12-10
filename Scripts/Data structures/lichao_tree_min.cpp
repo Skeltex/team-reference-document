@@ -1,9 +1,7 @@
 struct func {
     int k;
     int b;
-    int eval(int x) {
-        return k * x + b;
-    }
+    int eval(int x) { return k * x + b; }
     func(int k = 0, int b = 0) : k(k), b(b) {}
 };
 struct LiChaoTreeMin {
@@ -19,7 +17,8 @@ struct LiChaoTreeMin {
         int ans = t[v].eval(pos);
         if (l < r - 1) {
             int m = (l + r) / 2;
-            if (pos < m) ans = min(ans, get(v * 2 + 1, l, m, pos));
+            if (pos < m)
+                ans = min(ans, get(v * 2 + 1, l, m, pos));
             else ans = min(ans, get(v * 2 + 2, m, r, pos));
         }
         return ans;
@@ -33,9 +32,7 @@ struct LiChaoTreeMin {
             add(v * 2 + 1, l, m, f);
         else add(v * 2 + 2, m, r, f);
     }
-    int getMin(int x) {
-        return get(0, 0, n, x);
-    }
+    int getMin(int x) { return get(0, 0, n, x); }
     void add(func f) {
         func f2 = f;
         add(0, 0, n, f2);
@@ -46,8 +43,8 @@ void solve() {
     t.add(func(3, 2));
     t.add(func(5, 0));
     t.add(func(6, -5));
-    cout << t.getMin(5) << '\n';
-    cout << t.getMin(0) << '\n';
-    cout << t.getMin(7) << '\n';
+    cout << t.getMin(5) << nl;
+    cout << t.getMin(0) << nl;
+    cout << t.getMin(7) << nl;
     // 17 -5 23
 }

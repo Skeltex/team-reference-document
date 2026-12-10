@@ -1,35 +1,40 @@
-vector<int> g[N]; // список смежности
-vector<int> c[N]; // список детей
+vi g[N]; // список смежности
+vi c[N]; // список детей
 int siz[N]; // размеры поддеревьев
 int p[N]; // родитель вершины
-vector<int> order; // порядок вершин
+vi order; // порядок вершин
 int pos[N]; // позиция вершины в порядке
 int path[N]; // путь, которому принадлежит вершина
 int start[N]; // начало каждого пути
 int n, depth[N]; // глубины вершин
 void dfs1(int x, int par = -1) {
-    p[x] = par; siz[x] = 1;
+    p[x] = par;
+    siz[x] = 1;
     if (par != -1) depth[x] = depth[par] + 1;
-    for (auto y : g[x]) if (y != par) {
-        c[x].push_back(y);
-        dfs1(y, x); siz[x] += siz[y];
-    }
+    for (auto y : g[x])
+        if (y != par) {
+            c[x].push_back(y);
+            dfs1(y, x);
+            siz[x] += siz[y];
+        }
     int max_child = 0;
-    for (int i = 1; i < c[x].size(); i++)
-        if (siz[c[x][i]] > siz[c[x][max_child]])
-            max_child = i;
+    for (int i = 1; i < sz(c[x]); ++i)
+        if (siz[c[x][i]] > siz[c[x][max_child]]) max_child = i;
     if (!c[x].empty()) swap(c[x][0], c[x][max_child]);
 }
 void dfs2(int x, int& cur_path, bool is_start) {
     if (is_start) start[cur_path] = x;
-    path[x] = cur_path; pos[x] = order.size();
+    path[x] = cur_path;
+    pos[x] = sz(order);
     order.push_back(x);
     if (!c[x].empty()) dfs2(c[x][0], cur_path, false);
-    for (int i = 1; i < c[x].size(); i++)
+    for (int i = 1; i < sz(c[x]); ++i)
         dfs2(c[x][i], ++cur_path, true);
 }
 void build_hld() {
-    int paths = 0; dfs1(0); dfs2(0, paths, true);
+    int paths = 0;
+    dfs1(0);
+    dfs2(0, paths, true);
     build(0, 0, n); // строим дерево отрезков на массиве order
 }
 void upd(int v, int x) { upd(0, 0, n, pos[v], x); }

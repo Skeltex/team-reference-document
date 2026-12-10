@@ -1,8 +1,6 @@
 using u64 = uint64_t;
 using u128 = __uint128_t;
-u64 mul_mod(u64 a, u64 b, u64 m) {
-    return (u128)a * b % m;
-}
+u64 mul_mod(u64 a, u64 b, u64 m) { return u128(a) * b % m; }
 u64 pow_mod(u64 a, u64 e, u64 m) {
     u64 r = 1;
     for (a %= m; e; e >>= 1) {
@@ -18,9 +16,8 @@ bool is_prime(u64 n) {
     u64 d = n - 1;
     int s = 0;
     while ((d & 1) == 0) d >>= 1, ++s;
-    for (u64 a : {2ULL, 325ULL, 9375ULL,
-             28178ULL, 450775ULL,
-             9780504ULL, 1795265022ULL}) {
+    for (u64 a : {2ULL, 325ULL, 9'375ULL, 28'178ULL, 450'775ULL,
+             9'780'504ULL, 1'795'265'022ULL}) {
         if (a % n == 0) continue;
         u64 x = pow_mod(a, d, n);
         if (x == 1 || x == n - 1) continue;
@@ -41,7 +38,7 @@ u64 pollard(u64 n) {
     if (!(n & 1)) return 2;
     for (u64 c = 1;; ++c) {
         auto f = [&](u64 x) -> u64 {
-            return ((u128)x * x + c) % n;
+            return (u128(x) * x + c) % n;
         };
         u64 x = 2, y = 2, prd = 1, q;
         for (int t = 1;; ++t) {
@@ -51,11 +48,11 @@ u64 pollard(u64 n) {
             u64 diff = x > y ? x - y : y - x;
             if ((q = mul_mod(prd, diff, n))) prd = q;
             if (t % 64 == 0) {
-                u64 g = std::gcd(prd, n);
+                u64 g = gcd(prd, n);
                 if (g > 1) return g;
             }
         }
-        u64 g = std::gcd(prd, n);
+        u64 g = gcd(prd, n);
         if (g > 1) return g;
     }
 }

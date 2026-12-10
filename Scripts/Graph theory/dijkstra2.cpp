@@ -10,6 +10,5 @@ for (int i = 0; i < n; ++i) {
     }
     if (d[v] == INF) break;
     used[v] = true;
-    for (auto [u, w] : g[v])
-        d[u] = min(d[u], d[v] + w);
+    for (auto [u, w] : g[v]) d[u] = min(d[u], d[v] + w);
 }

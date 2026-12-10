@@ -1,27 +1,27 @@
-//k = __lg(n)
-//if ((1ll << k) < n) k++;
+// k = __lg(n)
+// if ((1LL << k) < n) k++;
 int tree[Ts];
 int a[N];
 
 void build(int n, int k) {
-    k = 1ll << k;
-    for (int i = 0; i < n; i++) tree[i + k] = a[i];
-    for (int i = k - 1; i > 0; i--) {
+    k = 1LL << k;
+    for (int i = 0; i < n; ++i) tree[i + k] = a[i];
+    for (int i = k - 1; i > 0; --i) {
         tree[i] = tree[2 * i] + tree[2 * i + 1];
     }
 }
 void update(int pos, int val, int k) {
-    pos += (1ll << k);
+    pos += (1LL << k);
     tree[pos] = val;
-    pos >>= 1ll;
+    pos >>= 1;
     while (pos) {
         tree[pos] = tree[2 * pos] + tree[2 * pos + 1];
-        pos >>= 1ll;
+        pos >>= 1;
     }
 }
 int get(int l, int r, int k) {
-    l += (1ll << k);
-    r += (1ll << k);
+    l += (1LL << k);
+    r += (1LL << k);
     int res = 0;
     while (l < r) {
         if (l & 1) res += tree[l++];

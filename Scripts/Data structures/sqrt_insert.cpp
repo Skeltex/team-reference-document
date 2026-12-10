@@ -1,10 +1,10 @@
 struct SQRT {
     int n;
     const int SZ = 2'500;
-    vector<vector<int>> s;
+    vvi s;
 
-    vector<int> get_a() {
-        vector<int> a;
+    vi get_a() {
+        vi a;
         a.reserve(n);
         for (const auto& block : s)
             a.insert(a.end(), all(block));
@@ -22,7 +22,7 @@ struct SQRT {
         ++n;
 
         if (sz(s[i]) > 2 * SZ) {
-            vector<int> new_block(s[i].begin() + SZ, s[i].end());
+            vi new_block(s[i].begin() + SZ, s[i].end());
             new_block.reserve(2 * SZ + 10);
             s[i].resize(SZ);
             s.insert(s.begin() + i + 1, new_block);
@@ -31,7 +31,7 @@ struct SQRT {
 
     SQRT() : n(0) {
         s.reserve(600);
-        s.push_back(vector<int>());
+        s.emplace_back();
         s[0].reserve(2 * SZ + 10);
     }
 };

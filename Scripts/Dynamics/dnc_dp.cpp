@@ -9,14 +9,10 @@ int lg = 1, rg = 1;
 // n <= 100'000, 1 <= k <= min(n, 20), 0 <= a[i] <= 100'000; opt монотонен по позиции.
 
 void calc(int l, int r) {
-    while (rg < r)
-        sm += cnt[a[rg++]]++;
-    while (lg > l)
-        sm += cnt[a[--lg]]++;
-    while (rg > r)
-        sm -= --cnt[a[--rg]];
-    while (lg < l)
-        sm -= --cnt[a[lg++]];
+    while (rg < r) sm += cnt[a[rg++]]++;
+    while (lg > l) sm += cnt[a[--lg]]++;
+    while (rg > r) sm -= --cnt[a[--rg]];
+    while (lg < l) sm -= --cnt[a[lg++]];
 }
 void rec(int l, int r, int opt_l, int opt_r, int j) {
     if (l > r) return;
@@ -38,12 +34,10 @@ void solve() {
     sm = 0;
     lg = rg = 1;
     for (int i = 0; i <= n; ++i) {
-        for (int j = 0; j <= k; ++j)
-            dp[i][j] = INF;
+        for (int j = 0; j <= k; ++j) dp[i][j] = INF;
     }
     dp[0][0] = 0;
-    for (int i = 0; i < n; ++i)
-        cin >> a[i + 1];
+    for (int i = 0; i < n; ++i) cin >> a[i + 1];
     for (int i = 0; i < k; ++i) {
         rec(1, n, 1, n, i + 1);
     }

@@ -13,7 +13,8 @@ struct SparseTable {
             T[i].resize(n - (1 << i) + 1);
             int len = 1 << i;
             for (int j = 0; j + len <= n; ++j)
-                T[i][j] = min(T[i - 1][j], T[i - 1][j + (len >> 1)]);
+                T[i][j] =
+                    min(T[i - 1][j], T[i - 1][j + (len >> 1)]);
         }
     }
     // O(log n) amortized
@@ -24,12 +25,12 @@ struct SparseTable {
         T[0].push_back(x);
 
         for (int i = 1; i < lg; ++i)
-            T[i].push_back(min(T[i - 1][n - (1 << i)], T[i - 1].back()));
+            T[i].push_back(
+                min(T[i - 1][n - (1 << i)], T[i - 1].back()));
     }
     void pop_back() { // O(log n)
         --n;
-        for (int i = 0; i < lg; ++i)
-            T[i].pop_back();
+        for (int i = 0; i < lg; ++i) T[i].pop_back();
         if (T.back().empty()) T.pop_back();
         lg = sz(T);
     }
@@ -38,9 +39,7 @@ struct SparseTable {
         int len = __lg(r - l);
         return min(T[len][l], T[len][r - (1 << len)]);
     }
-    SparseTable(const vi& a) {
-        build(a);
-    }
+    SparseTable(const vi& a) { build(a); }
     SparseTable(int n) : n(n) {
         vi a(n, 0LL);
         build(a);

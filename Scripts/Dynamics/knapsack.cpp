@@ -12,7 +12,6 @@ for (int i = 0; i < n; ++i) {
 }
 vi ans;
 if (dp[W]) {
-    for (int s = W; s > 0; s -= a[pr[s]])
-        ans.push_back(pr[s]);
+    for (int s = W; s > 0; s -= a[pr[s]]) ans.push_back(pr[s]);
     reverse(all(ans));
 }

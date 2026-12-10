@@ -17,15 +17,9 @@ struct Treap {
     };
     Node* root = nullptr;
 
-    static int size(Node* t) {
-        return t ? t->cnt : 0;
-    }
-    static li sum(Node* t) {
-        return t ? t->sum : 0LL;
-    }
-    int size() const {
-        return size(root);
-    }
+    static int size(Node* t) { return t ? t->cnt : 0; }
+    static li sum(Node* t) { return t ? t->sum : 0LL; }
+    int size() const { return size(root); }
     void pull(Node* t) {
         t->cnt = 1 + size(t->l) + size(t->r);
         t->sum = sum(t->l) + t->val + sum(t->r);
@@ -103,12 +97,9 @@ struct Treap {
     Treap() = default;
     // Построение: ожидаемо O(n log n).
     Treap(const vi& a) {
-        for (int x : a)
-            insert(size(), x);
+        for (int x : a) insert(size(), x);
     }
-    ~Treap() {
-        clear();
-    }
+    ~Treap() { clear(); }
     Treap(const Treap&) = delete;
     Treap& operator=(const Treap&) = delete;
 };

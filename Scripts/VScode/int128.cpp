@@ -4,7 +4,7 @@ istream& operator>>(istream& in, __int128& a) {
     in >> s;
     a = 0;
     if (s == "0") return in;
-    for (short i = (s[0] == '-'); i < s.size(); ++i)
+    for (int i = (s[0] == '-'); i < sz(s); ++i)
         a = a * 10 + (s[i] - '0');
     if (s[0] == '-') a *= -1;
     return in;
@@ -17,7 +17,6 @@ ostream& operator<<(ostream& out, __int128 a) {
         s.push_back(b % 10 + '0');
         b /= 10;
     } while (b > 0);
-    for (int i = sz(s) - 1; i >= 0; --i)
-        out << s[i];
+    for (int i = sz(s) - 1; i >= 0; --i) out << s[i];
     return out;
 }

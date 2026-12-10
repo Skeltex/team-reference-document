@@ -3,21 +3,22 @@ BasedOnStyle: LLVM
 Language: Cpp
 Standard: c++17
 IndentWidth: 4
+AccessModifierOffset: -4
 ContinuationIndentWidth: 4
 AlignAfterOpenBracket: false
 AlignOperands: DontAlign
 BreakBeforeBinaryOperators: NonAssignment
 TabWidth: 4
 UseTab: Never
-# Match a 9 pt listing in an A4 column.
-ColumnLimit: 50
+# 64 monospace characters fit in a 97.75 mm column at 8.1 pt (preamble.sty).
+ColumnLimit: 64
 LineEnding: LF
 InsertNewlineAtEOF: true
 
 BreakBeforeBraces: Attach
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: All
 AllowShortIfStatementsOnASingleLine: AllIfsAndElse
-AllowShortLoopsOnASingleLine: false
+AllowShortLoopsOnASingleLine: true
 AllowShortBlocksOnASingleLine: Never
 BreakTemplateDeclarations: Yes
 SpaceAfterTemplateKeyword: true

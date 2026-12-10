@@ -5,8 +5,7 @@ void ntt(vli& a, bool inv_fft = false) {
     int n = sz(a);
     for (int i = 1, j = 0; i < n; ++i) {
         int bit = n >> 1;
-        for (; j & bit; bit >>= 1)
-            j ^= bit;
+        for (; j & bit; bit >>= 1) j ^= bit;
         j ^= bit;
         if (i < j) swap(a[i], a[j]);
     }
@@ -28,25 +27,20 @@ void ntt(vli& a, bool inv_fft = false) {
     }
     if (inv_fft) {
         li n_inv = inv(n);
-        for (li& x : a)
-            x = x * n_inv % MOD;
+        for (li& x : a) x = x * n_inv % MOD;
     }
 }
 vli mul_ntt(vli a, vli b) {
     if (a.empty() || b.empty()) return {};
     int N = sz(a) + sz(b) - 1, n = 1;
-    while (n < N)
-        n <<= 1;
+    while (n < N) n <<= 1;
     a.resize(n);
     b.resize(n);
-    for (li& x : a)
-        x = add(x, 0);
-    for (li& x : b)
-        x = add(x, 0);
+    for (li& x : a) x = add(x, 0);
+    for (li& x : b) x = add(x, 0);
     ntt(a);
     ntt(b);
-    for (int i = 0; i < n; ++i)
-        a[i] = a[i] * b[i] % MOD;
+    for (int i = 0; i < n; ++i) a[i] = a[i] * b[i] % MOD;
     ntt(a, true);
     a.resize(N);
     return a;

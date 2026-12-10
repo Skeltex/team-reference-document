@@ -1,7 +1,9 @@
 int s = 3;
 vli d(n, INF);
 d[s] = 0;
-priority_queue<pair<li, int>, vector<pair<li, int>>, greater<pair<li, int>>> q;
+priority_queue<pair<li, int>, vector<pair<li, int>>,
+    greater<pair<li, int>>>
+    q;
 q.push({d[s], s});
 while (!q.empty()) {
     int v = q.top().second;

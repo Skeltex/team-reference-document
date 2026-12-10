@@ -442,7 +442,7 @@ $C(a,c)+C(b,d)\le C(a,d)+C(b,c)$ для $a\le b\le c\le d$.
     F_{2k+1}&=F_k^2+F_{k+1}^2.
   \end{aligned}
 \]
-Код: \texttt{fib(0) = \{0, 1\}}; иначе \texttt{[a, b] = fib(n >{}> 1)}, \texttt{c = a * (2*b - a)}, \texttt{d = a*a + b*b}, вернуть \texttt{(n \& 1) ? \{d, c + d\} : \{c, d\}}.
+Код: \texttt{fib(0) = \{0, 1\}}; иначе \texttt{[a, b] = fib(n >{}> 1)}, \texttt{c = a * (2*b - a)}, \texttt{d = sqr(a) + sqr(b)}, вернуть \texttt{(n \& 1) ? \{d, c + d\} : \{c, d\}}.
 Тождества: $\gcd(F_a,F_b)=F_{\gcd(a,b)}$, $\sum_{i=0}^n F_i=F_{n+2}-1$; Кассини: $F_{n-1}F_{n+1}-F_n^2=(-1)^n$; сложение: $F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$.
 \emph{Цекендорф:} всякое $n\ge1$ единственно представимо суммой несоседних чисел Фибоначчи (жадно сверху).
 

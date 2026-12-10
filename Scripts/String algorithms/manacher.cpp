@@ -17,12 +17,16 @@ public:
                 int j = i + gap, k = 0;
                 if (j <= r) // отражение j внутри [l, r]
                     k = min(r - j + 1, radius[l + (r - j)]);
-                while (i >= k && j + k < n && s[i - k] == s[j + k])
+                while (
+                    i >= k && j + k < n && s[i - k] == s[j + k])
                     ++k;
                 radius[i] = k;
                 int a = i - k + 1, b = j + k - 1;
                 if (a < b) segments.emplace_back(a, b);
-                if (b > r) { l = a; r = b; }
+                if (b > r) {
+                    l = a;
+                    r = b;
+                }
             }
         }
     }
@@ -53,13 +57,16 @@ public:
         start_len.resize(n);
         end_len.resize(n);
         for (int i = 0; i < n; ++i) {
-            start_len[i] = max(start_odd_max[i], start_even_max[i]);
+            start_len[i] =
+                max(start_odd_max[i], start_even_max[i]);
             end_len[i] = max(end_odd_max[i], end_even_max[i]);
         }
     }
+
 private:
     // Для start обходим строку в обратном порядке.
-    void fill_bounds(int gap, bool reversed, vi& shortest, vi& longest) {
+    void fill_bounds(
+        int gap, bool reversed, vi& shortest, vi& longest) {
         const vi& radius = radii[gap];
         int n = sz(radius);
         shortest.assign(n, 0);
@@ -71,9 +78,11 @@ private:
         };
         for (int r = 1; r < n; ++r) {
             centers.push_back(r - 1);
-            while (!centers.empty() && last_right(centers.front()) < r)
+            while (!centers.empty()
+                && last_right(centers.front()) < r)
                 centers.pop_front();
-            while (!centers.empty() && last_right(centers.back()) < r)
+            while (!centers.empty()
+                && last_right(centers.back()) < r)
                 centers.pop_back();
             if (centers.empty()) continue;
             // Ближайший центр даёт минимум, дальний — максимум.

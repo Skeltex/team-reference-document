@@ -9,9 +9,11 @@ struct SuffixAutomaton {
     };
     vector<Node> st{1};
     int last = 0;
+
 private:
     struct Hits {
-        int begin, count, first, last; // начало в ends, число, крайние концы
+        int begin, count, first,
+            last; // начало в ends, число, крайние концы
     };
     mutable vector<Hits> info;
     mutable vi ends;
@@ -35,6 +37,7 @@ private:
         int v = find(p);
         return v == -1 ? Hits{0, 0, -1, -1} : info[v];
     }
+
 public:
     explicit SuffixAutomaton(const string& s = {}) {
         st.reserve(2 * sz(s) + 1);
@@ -85,13 +88,15 @@ public:
             todo.pop_back();
             order.push_back(v);
             info[v].begin = sz(ends);
-            if (st[v].prefix) { // корень отмечает конец пустого префикса
+            if (st[v]
+                    .prefix) { // корень отмечает конец пустого префикса
                 int e = st[v].len - 1;
                 ends.push_back(e);
                 info[v].count = 1;
                 info[v].first = info[v].last = e;
             }
-            for (int u = child[v]; u != -1; u = sibling[u]) todo.push_back(u);
+            for (int u = child[v]; u != -1; u = sibling[u])
+                todo.push_back(u);
         }
         // Концы вхождений состояния занимают всё его поддерево в порядке DFS.
         for (int i = size - 1; i > 0; --i) {
@@ -102,13 +107,18 @@ public:
             p.last = max(p.last, info[v].last);
         }
     }
-    int longest_prefix(const string& p) const { return match_prefix(p).second; }
+    int longest_prefix(const string& p) const {
+        return match_prefix(p).second;
+    }
     int find(const string& p) const {
         auto [v, len] = match_prefix(p);
         return len == sz(p) ? v : -1;
     }
-    int count_occurrences(const string& p) const { return hits(p).count; }
-    vli count_occurrences() const { // по всем состояниям за O(n)
+    int count_occurrences(const string& p) const {
+        return hits(p).count;
+    }
+    vli
+    count_occurrences() const { // по всем состояниям за O(n)
         prepare();
         vli cnt;
         for (const auto& h : info) cnt.push_back(h.count);
@@ -122,7 +132,8 @@ public:
         auto h = hits(p);
         return h.count ? h.last - sz(p) + 1 : -1;
     }
-    vi occurrences(const string& p) const { // индексы в порядке DFS
+    vi occurrences(
+        const string& p) const { // индексы в порядке DFS
         auto h = hits(p);
         vi ans(h.count);
         for (int i = 0; i < h.count; ++i)
@@ -130,7 +141,8 @@ public:
         return ans;
     }
     // (Начало в шаблоне, длина), при отсутствии (-1, 0).
-    pair<int, int> longest_common_substring(const string& p) const {
+    pair<int, int> longest_common_substring(
+        const string& p) const {
         pair<int, int> ans{-1, 0};
         int v = 0, len = 0;
         for (int i = 0; i < sz(p); ++i) {
@@ -141,7 +153,10 @@ public:
                 u = step(v, p[i]);
             }
             if (u == -1) len = 0;
-            else { v = u; ++len; }
+            else {
+                v = u;
+                ++len;
+            }
             if (len > ans.second) ans = {i - len + 1, len};
         }
         return ans;
@@ -163,7 +178,8 @@ public:
         pair<int, int> ans{-1, 0};
         for (int v = 1; v < sz(st); ++v) {
             int len = st[st[v].link].len + 1;
-            if (info[v].count <= k && (!ans.second || len < ans.second))
+            if (info[v].count <= k
+                && (!ans.second || len < ans.second))
                 ans = {info[v].first - len + 1, len};
         }
         return ans;
